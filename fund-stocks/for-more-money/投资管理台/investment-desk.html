@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box}
 .topbar{background:#1F4A3C;color:#F7F4EC}
-.topbar-inner{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar-inner{width:100%;max-width:1600px;margin:0 auto;padding:12px clamp(16px,2.5vw,32px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-size:14px;letter-spacing:.12em;font-weight:700;color:#F2C79F;text-decoration:none}
 .navlinks{display:flex;gap:4px;flex-wrap:wrap}
 .navlinks a{color:#D8E3DC;font-size:12px;text-decoration:none;padding:5px 11px;border-radius:3px;border:1px solid transparent}
@@ -29,7 +29,7 @@ h2{font-size:19px;margin-bottom:4px}
 h3{font-size:15px;margin:18px 0 8px}
 p{margin:6px 0}
 small,.muted{color:var(--ink3)}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 22px 60px}
+.wrap{width:100%;max-width:1600px;margin:0 auto;padding:28px clamp(16px,2.5vw,32px) 60px}
 header.top{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:18px;
   display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
@@ -90,7 +90,8 @@ svg{max-width:100%}
 .chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
 .chk input{margin-top:4px}
 .ai-out{white-space:pre-wrap;background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:60px;font-size:13px}
-</style>
+   @media(max-width:640px){.wrap{padding:22px 16px 48px}h1{font-size:23px}}
+  </style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-inner">

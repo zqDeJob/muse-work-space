@@ -13,7 +13,7 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6}
-  .wrap{max-width:900px;margin:0 auto;padding:34px 24px 64px}
+  .wrap{width:100%;max-width:1600px;margin:0 auto;padding:34px clamp(16px,2.5vw,32px) 64px}
   header{border-bottom:2px solid var(--green);padding-bottom:15px;margin-bottom:22px;
     display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
   .kicker{font-size:11px;letter-spacing:.2em;color:var(--orange);font-weight:700}
@@ -74,7 +74,8 @@
     .timeline{padding-left:56px} .timeline:before{left:41px}
     .entry .time{left:-56px;width:36px;font-size:11px} .entry .dot{left:-18px}
   }
-</style>
+   @media(max-width:640px){.wrap{padding:28px 16px 48px}h1{font-size:25px}}
+  </style>
 </head>
 <body>
 <div class="wrap">

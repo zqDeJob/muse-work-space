@@ -13,7 +13,7 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6}
-  .wrap{max-width:1060px;margin:0 auto;padding:36px 24px 64px}
+  .wrap{width:100%;max-width:1600px;margin:0 auto;padding:36px clamp(16px,2.5vw,32px) 64px}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
     border-bottom:2px solid var(--green);padding-bottom:16px}
   .kicker{font-size:11px;letter-spacing:.2em;color:var(--orange);font-weight:700}
@@ -70,8 +70,8 @@
   table.mini{font-size:12px} table.mini th,table.mini td{padding:8px 10px}
   .warn{background:#F7EFEA;border-left:4px solid var(--orange);padding:11px 14px;font-size:12px;color:var(--muted);margin-top:12px}
   .warn b{color:var(--orange)}
-  .topbar{background:#1F4A3C;color:#F7F4EC;margin:0 -24px 0;padding:0 24px}
-  .topbar-inner{max-width:1080px;margin:0 auto;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .topbar{background:#1F4A3C;color:#F7F4EC;margin:0 calc(-1 * clamp(16px,2.5vw,32px));padding:0 clamp(16px,2.5vw,32px)}
+  .topbar-inner{width:100%;max-width:1600px;margin:0 auto;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .brand{font-size:14px;letter-spacing:.12em;font-weight:700;color:#F2C79F;text-decoration:none}
   .navlinks{display:flex;gap:4px;flex-wrap:wrap}
   .navlinks a{color:#D8E3DC;font-size:12px;text-decoration:none;padding:5px 11px;border-radius:3px;border:1px solid transparent}
@@ -79,7 +79,9 @@
   .navlinks a.on{background:#F2C79F;color:#1F4A3C;font-weight:700;border-color:#F2C79F}
   @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}header{flex-direction:column;align-items:flex-start}}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
-</style>
+   @media(max-width:1280px){.grid{grid-template-columns:repeat(2,1fr)}}
+   @media(max-width:640px){.wrap{padding:28px 16px 48px}h1{font-size:25px}}
+  </style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-inner">

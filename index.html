@@ -7,12 +7,12 @@
 <style>
 * { box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; margin: 0; color: #16181d; background: #f4f6f8; }
-.hero { background: linear-gradient(135deg, #0f766e 0%, #155e75 55%, #1e3a5f 100%); color: #fff; padding: 56px 20px 84px; }
-.hero-inner { max-width: 1020px; margin: 0 auto; }
+.hero { background: linear-gradient(135deg, #0f766e 0%, #155e75 55%, #1e3a5f 100%); color: #fff; padding: 56px clamp(16px, 2.5vw, 32px) 84px; }
+.hero-inner { width: 100%; max-width: 1600px; margin: 0 auto; }
 .hero .eyebrow { font-size: 12px; letter-spacing: .22em; opacity: .75; font-weight: 700; }
 .hero h1 { font-size: 34px; margin: 12px 0 8px; letter-spacing: .01em; }
 .hero p { margin: 0; opacity: .85; font-size: 14px; line-height: 1.8; }
-.wrap { max-width: 1020px; margin: -48px auto 0; padding: 0 20px 64px; }
+.wrap { width: 100%; max-width: 1600px; margin: -48px auto 0; padding: 0 clamp(16px, 2.5vw, 32px) 64px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 .card { display: block; background: #fff; border: 1px solid #e6e9ee; border-radius: 18px; padding: 26px 24px 22px; text-decoration: none; color: inherit; position: relative; overflow: hidden; box-shadow: 0 1px 3px rgba(16, 24, 40, .06); transition: transform .18s ease, box-shadow .18s ease; }
 .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--accent); }
@@ -21,6 +21,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino 
 .card.asset { --accent: #b45309; }
 .card.food { --accent: #be123c; }
 .icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: color-mix(in srgb, var(--accent) 12%, white); margin-bottom: 16px; }
+.icon svg { width: 28px; height: 28px; display: block; }
 .card h2 { font-size: 20px; margin: 0 0 4px; }
 .card .en { font-size: 11px; letter-spacing: .14em; color: #8a919e; font-weight: 700; margin-bottom: 14px; }
 .big { font-size: 26px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
@@ -36,7 +37,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino 
 .go span { display: inline-block; transition: transform .18s ease; }
 .card:hover .go span { transform: translateX(4px); }
 .note { margin-top: 28px; text-align: center; color: #9aa1ad; font-size: 12px; line-height: 1.8; }
-@media (max-width: 640px) { .hero { padding: 40px 20px 72px; } .hero h1 { font-size: 27px; } .big { font-size: 23px; } }
+@media (max-width: 1280px) { .grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .hero { padding: 44px clamp(16px, 2.5vw, 32px) 72px; } }
+@media (max-width: 640px) { .hero { padding: 40px 16px 72px; } .hero h1 { font-size: 27px; } .big { font-size: 23px; } .wrap { padding: 0 16px 48px; } .card { padding: 22px 20px 18px; } }
 </style>
 </head>
 <body>
@@ -64,7 +67,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino 
       <div class="go">打开投资工作台 <span>→</span></div>
     </a>
     <a class="card asset" href="./asset-management/">
-      <div class="icon">💰</div>
+      <div class="icon"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M32 26V17a7 7 0 1 0-7-7" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="round"/><path d="M32 26L10 46a3 3 0 0 0 2.4 5h39.2a3 3 0 0 0 2.4-5L32 26z" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linejoin="round"/><path d="M15 46h34" stroke="#b45309" stroke-width="3.2" stroke-linecap="round"/></svg></div>
       <h2>物品管理</h2>
       <div class="en">ASSETS</div>
       <div class="big">1 <small>个会员订阅</small></div>
@@ -78,7 +81,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino 
       <div class="go">打开物品管理 <span>→</span></div>
     </a>
     <a class="card food" href="./food/">
-      <div class="icon">🍜</div>
+      <div class="icon"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M32 6C18 6 8 16 8 30c0 11 9 20 24 20s24-9 24-20C56 16 46 6 32 6z" fill="#ffffff" stroke="#cfcfcf" stroke-width="2"/><path d="M32 6c-1.5 6-1.5 11 0 15M32 6c-6 4-10 8-13 13M32 6c6 4 10 8 13 13M18 22c5 3 9 5 14 6M46 22c-5 3-9 5-14 6" fill="none" stroke="#dcdcdc" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="23" cy="25" rx="7" ry="4.5" fill="#ffffff"/></svg></div>
       <h2>五脏庙</h2>
       <div class="en">FOOD</div>
       <div class="big">0 <small>次 · 合计 ¥0</small></div>

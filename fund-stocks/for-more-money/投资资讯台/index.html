@@ -14,11 +14,11 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.65}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 64px}
+  .wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 clamp(16px,2.5vw,32px) 64px}
 
   /* 全局顶栏 */
   .topbar{background:var(--green);color:#F7F4EC;padding:0}
-  .topbar-inner{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .topbar-inner{width:100%;max-width:1600px;margin:0 auto;padding:12px clamp(16px,2.5vw,32px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .brand{font-size:14px;letter-spacing:.12em;font-weight:700;color:#F2C79F;text-decoration:none}
   .navlinks{display:flex;gap:4px;flex-wrap:wrap}
   .navlinks a{color:#D8E3DC;font-size:12px;text-decoration:none;padding:5px 11px;border-radius:3px;border:1px solid transparent}
@@ -139,7 +139,9 @@
   .disc{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
   .disc p{margin:8px 0}
   @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.events{grid-template-columns:1fr}.daily .hl-list,.daily .sig-grid,.daily .fund-grid{grid-template-columns:1fr}}
-</style>
+   @media(max-width:1280px){.stats{grid-template-columns:repeat(3,1fr)}.events{grid-template-columns:repeat(2,1fr)}}
+   @media(max-width:640px){.wrap{padding:0 16px 48px}h1{font-size:25px}}
+  </style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-inner">
