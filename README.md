@@ -1,4 +1,4 @@
-# z-muse-work-space
+# muse-work-space
 
 Vale 的个人空间备份库（私有）。
 
@@ -6,7 +6,7 @@ Vale 的个人空间备份库（私有）。
 
 ## 结构
 
-- `fund-stocks/` — 基金股票空间：25 只基金持仓、积存金、逐只投资建议、时间树每日快照
+- `fund-stocks/` — 基金股票空间：25 只基金持仓、积存金、逐只投资建议、时间树每日快照；子目录 `fund-stocks/for-more-money/` 为个人投资工作台（原 for-more-money 项目，Vue3 离线单页应用）
 - `asset-management/` — 物品管理空间：衣帽间、会员订阅、物品清单
 - `food/` — 五脏庙空间：外卖、网购食物统计（淘宝 / 京东等历史订单由小笨蛋整理后批量入库）
 
