@@ -5,46 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vale 的空间</title>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f6f7f9;color:#1a1a1a}
-.wrap{max-width:960px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:28px;margin:0 0 8px}
-.sub{color:#666;margin:0 0 32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;text-decoration:none;color:inherit}
-.card:hover{border-color:#2563eb}
-.card h2{font-size:20px;margin:0 0 8px}
-.card p{margin:4px 0;color:#444;line-height:1.6}
-.card .go{color:#2563eb;margin-top:12px;display:block}
-.note{margin-top:32px;color:#888;font-size:13px;line-height:1.6}
+* { box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; margin: 0; color: #16181d; background: #f4f6f8; }
+.hero { background: linear-gradient(135deg, #0f766e 0%, #155e75 55%, #1e3a5f 100%); color: #fff; padding: 56px 20px 84px; }
+.hero-inner { max-width: 1020px; margin: 0 auto; }
+.hero .eyebrow { font-size: 12px; letter-spacing: .22em; opacity: .75; font-weight: 700; }
+.hero h1 { font-size: 34px; margin: 12px 0 8px; letter-spacing: .01em; }
+.hero p { margin: 0; opacity: .85; font-size: 14px; line-height: 1.8; }
+.wrap { max-width: 1020px; margin: -48px auto 0; padding: 0 20px 64px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.card { display: block; background: #fff; border: 1px solid #e6e9ee; border-radius: 18px; padding: 26px 24px 22px; text-decoration: none; color: inherit; position: relative; overflow: hidden; box-shadow: 0 1px 3px rgba(16, 24, 40, .06); transition: transform .18s ease, box-shadow .18s ease; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--accent); }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(16, 24, 40, .12); }
+.card.fund { --accent: #0f766e; }
+.card.asset { --accent: #b45309; }
+.card.food { --accent: #be123c; }
+.icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: color-mix(in srgb, var(--accent) 12%, white); margin-bottom: 16px; }
+.card h2 { font-size: 20px; margin: 0 0 4px; }
+.card .en { font-size: 11px; letter-spacing: .14em; color: #8a919e; font-weight: 700; margin-bottom: 14px; }
+.big { font-size: 26px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.big small { font-size: 13px; font-weight: 600; color: #6b7280; }
+.big .neg { color: #dc2626; }
+.big .pos { color: #059669; }
+.rows { margin-top: 12px; border-top: 1px dashed #e6e9ee; padding-top: 12px; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 1.9; color: #4b5563; }
+.row b { color: #16181d; font-variant-numeric: tabular-nums; }
+.row .neg { color: #dc2626; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, white); border: 1px solid color-mix(in srgb, var(--accent) 25%, white); padding: 3px 9px; border-radius: 999px; margin-top: 14px; }
+.go { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.go span { display: inline-block; transition: transform .18s ease; }
+.card:hover .go span { transform: translateX(4px); }
+.note { margin-top: 28px; text-align: center; color: #9aa1ad; font-size: 12px; line-height: 1.8; }
+@media (max-width: 640px) { .hero { padding: 40px 20px 72px; } .hero h1 { font-size: 27px; } .big { font-size: 23px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Vale 的空间</h1>
-<p class="sub">三个空间，三个页面。数据基准日 2026-12-01。</p>
-<div class="grid">
-<a class="card" href="./fund-stocks/">
-<h2>📈 基金股票</h2>
-<p>基金 25 只，总金额 ¥9,421.07，持有收益 -¥2,027.83</p>
-<p>积存金：如意金积存 10 克，市值 ¥7,799.90</p>
-<p>总资产 ¥17,220.97（基金 + 积存金市值）</p>
-<span class="go">打开投资工作台 →</span>
-</a>
-<a class="card" href="./asset-management/">
-<h2>💰 物品管理</h2>
-<p>会员 1 个：iCloud，月租，下次续费 2026-12-08</p>
-<p>衣物 0 件，物品 0 件</p>
-<span class="go">打开物品管理 →</span>
-</a>
-<a class="card" href="./food/">
-<h2>🍜 五脏庙</h2>
-<p>外卖 0 次，网购食物 0 次</p>
-<p>合计 0 次，总金额 ¥0</p>
-<p>淘宝 / 京东历史记录待导入</p>
-<span class="go">打开五脏庙 →</span>
-</a>
-</div>
-<p class="note">基金净值每天晚上 21:30 自动更新。页面内容为持仓整理，不构成投资建议。</p>
-</div>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">MUSE WORK SPACE</div>
+    <h1>Vale 的空间</h1>
+    <p>基金股票 · 物品管理 · 五脏庙 —— 三个空间，一个入口。数据基准日 2026-12-01，基金净值每晚 21:30 自动更新。</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <a class="card fund" href="./fund-stocks/">
+      <div class="icon">📈</div>
+      <h2>基金股票</h2>
+      <div class="en">FUND &amp; STOCKS</div>
+      <div class="big">¥9,378.05 <small>基金总额</small></div>
+      <div class="rows">
+        <div class="row"><span>持有收益</span><b class="neg">-¥2,070.85</b></div>
+        <div class="row"><span>昨日收益</span><b>+¥127.90</b></div>
+        <div class="row"><span>积存金 · 10 克</span><b>¥7,799.90</b></div>
+        <div class="row"><span>总资产</span><b>¥17,177.95</b></div>
+      </div>
+      <span class="tag">25 只基金 · 10 项调整建议</span>
+      <div class="go">打开投资工作台 <span>→</span></div>
+    </a>
+    <a class="card asset" href="./asset-management/">
+      <div class="icon">💰</div>
+      <h2>物品管理</h2>
+      <div class="en">ASSETS</div>
+      <div class="big">1 <small>个会员订阅</small></div>
+      <div class="rows">
+        <div class="row"><span>iCloud · 月租</span><b>2026-12-08 续费</b></div>
+        <div class="row"><span>衣物</span><b>0 件</b></div>
+        <div class="row"><span>物品清单</span><b>0 件</b></div>
+        <div class="row"><span>到期提醒</span><b class="neg">7 天内到期</b></div>
+      </div>
+      <span class="tag">衣帽间 · 会员 · 物品清单</span>
+      <div class="go">打开物品管理 <span>→</span></div>
+    </a>
+    <a class="card food" href="./food/">
+      <div class="icon">🍜</div>
+      <h2>五脏庙</h2>
+      <div class="en">FOOD</div>
+      <div class="big">0 <small>次 · 合计 ¥0</small></div>
+      <div class="rows">
+        <div class="row"><span>外卖</span><b>0 次</b></div>
+        <div class="row"><span>网购食物</span><b>0 次</b></div>
+        <div class="row"><span>合计金额</span><b>¥0</b></div>
+        <div class="row"><span>状态</span><b>待导入历史记录</b></div>
+      </div>
+      <span class="tag">淘宝 / 京东历史记录待导入</span>
+      <div class="go">打开五脏庙 <span>→</span></div>
+    </a>
+  </div>
+  <p class="note">页面内容为持仓整理，不构成投资建议。<br>基金总额按最新净值重算（2026-12-01），总资产 = 基金 ¥9,378.05 + 积存金市值 ¥7,799.90。</p>
+</main>
 </body>
 </html>
