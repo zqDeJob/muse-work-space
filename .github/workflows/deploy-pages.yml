@@ -31,10 +31,13 @@ jobs:
         run: npm run build
       - name: 组装站点目录
         run: |
-          mkdir -p _site
-          cp fund-stocks/for-more-money/index.html fund-stocks/for-more-money/favicon.svg _site/
+          mkdir -p _site/fund-stocks _site/asset-management _site/food
+          cp index.html _site/
+          cp asset-management/index.html _site/asset-management/
+          cp food/index.html _site/food/
+          cp fund-stocks/for-more-money/index.html fund-stocks/for-more-money/favicon.svg _site/fund-stocks/
           touch _site/.nojekyll
-          for d in 投资资讯台 红利日报 基金配置台 大盘云图 关于 黄金之家; do cp -r "fund-stocks/for-more-money/$d" _site/; done
+          for d in 投资资讯台 红利日报 基金配置台 大盘云图 关于 黄金之家; do cp -r "fund-stocks/for-more-money/$d" _site/fund-stocks/; done
       - name: 配置 Pages
         uses: actions/configure-pages@v5
       - name: 上传站点产物
