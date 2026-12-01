@@ -15,6 +15,9 @@ const sectors = computed(() => F.value.sectors || [])
 const ranks = computed(() => F.value.ranks || { add: [], reduce: [] })
 const transfer = computed(() => F.value.transfer || [])
 const notes = computed(() => F.value.notes || [])
+const my = computed(() => F.value.myHoldings || null)
+const myItems = computed(() => my.value?.items || [])
+const myGold = computed(() => my.value?.gold || null)
 
 function toneCls(t) { return t === 'pos' ? 'add' : t === 'neg' ? 'cut' : 'hold' }
 function flowCls(v) { return Number(v) >= 0 ? 'up' : 'down' }
@@ -55,6 +58,38 @@ const stats = computed(() => [
 
   <div class="notice">
     「投资现状」指<strong>全市场资金流向与板块估值判断</strong>；加仓 / 减仓建议不构成买卖指令。
+  </div>
+
+  <!-- 我的持仓 -->
+  <div v-if="my">
+    <h3 class="section">我的持仓 <span class="hint">基金股票空间 · 净值日期 {{ my.date }} · 金额按份额 × 最新净值重算</span></h3>
+    <div class="stats">
+      <div class="stat"><div class="label">基金总金额</div><div class="value">¥{{ num(my.totalAmount, 2) }}</div><div class="note">25 只基金</div></div>
+      <div class="stat"><div class="label">持有收益</div><div class="value" :class="cls(my.holdingProfit)">¥{{ num(my.holdingProfit, 2) }}</div><div class="note">成本 {{ num(myItems.reduce((s, x) => s + (x.costAmount || 0), 0), 2) }} 元</div></div>
+      <div class="stat"><div class="label">昨日收益</div><div class="value" :class="cls(my.yesterdayProfit)">{{ my.yesterdayProfit > 0 ? '+' : '' }}¥{{ num(my.yesterdayProfit, 2) }}</div><div class="note">按最新净值</div></div>
+      <div v-if="myGold" class="stat"><div class="label">积存金市值</div><div class="value">¥{{ num(myGold.marketValue, 2) }}</div><div class="note">{{ myGold.grams }} 克 · {{ myGold.holdingReturnPct }}%</div></div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>基金</th><th>分类</th><th class="num">金额</th><th class="num">持有收益</th><th class="num">收益率</th><th class="num">昨日</th><th class="num">净值</th><th>建议</th></tr></thead>
+          <tbody>
+            <tr v-for="h in myItems" :key="h.code">
+              <td><b>{{ h.name }}</b><br><span class="small muted">{{ h.code }}<span v-if="h.isDca"> · 定投</span></span></td>
+              <td>{{ h.category }}</td>
+              <td class="num">¥{{ num(h.amount, 2) }}</td>
+              <td class="num" :class="cls(h.holdingProfit)">{{ h.holdingProfit > 0 ? '+' : '' }}{{ num(h.holdingProfit, 2) }}</td>
+              <td class="num" :class="cls(h.holdingReturnPct)">{{ h.holdingReturnPct > 0 ? '+' : '' }}{{ h.holdingReturnPct }}%</td>
+              <td class="num" :class="cls(h.yesterdayProfit)">{{ h.yesterdayProfit > 0 ? '+' : '' }}{{ num(h.yesterdayProfit, 2) }}</td>
+              <td class="num">{{ h.nav }}<br><span class="small muted">{{ h.navDate }}</span></td>
+              <td class="small"><span v-if="h.action" class="act" :class="/减仓|暂停|核对/.test(h.action) ? 'cut' : 'add'">{{ h.action }}</span><span v-else class="muted">持有</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p v-if="myGold" class="small muted" style="margin:12px 0 0">积存金：{{ myGold.name }} {{ myGold.grams }} 克，平均成本 {{ myGold.avgPrice }} 元/克，总成本 {{ num(myGold.totalCost, 2) }} 元；按 {{ myGold.refPriceDate }} 上金所 Au9999 收盘价 {{ myGold.refPrice }} 元/克，市值 {{ num(myGold.marketValue, 2) }} 元，盈亏 {{ num(myGold.holdingProfit, 2) }} 元（{{ myGold.holdingReturnPct }}%）。建议：{{ myGold.action }}。</p>
+      <p class="small muted" style="margin:8px 0 0">{{ my.note }}</p>
+    </div>
   </div>
 
   <!-- 资金流转 -->

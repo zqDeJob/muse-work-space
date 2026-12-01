@@ -54,6 +54,12 @@ const issues = computed(() => {
   return list.slice().sort((a, b) => String(b.key).localeCompare(String(a.key)))
 })
 
+// 我的投资建议：取最新一期里带的 myAdvice，高亮放在日报头部
+const myAdvice = computed(() => {
+  const hit = issues.value.find((i) => i.myAdvice)
+  return hit ? hit.myAdvice : null
+})
+
 const selectedKey = ref('')
 watch(issues, (list) => {
   if (!list.length) return
@@ -232,6 +238,26 @@ const advice = computed(() => {
 
 <template>
 <div class="daily-view">
+  <!-- 我的投资建议 · 高亮置顶 -->
+  <div v-if="myAdvice" class="my-advice">
+    <div class="ma-head">
+      <span class="ma-tag">📌 我的投资建议</span>
+      <span class="ma-date">{{ myAdvice.date }}</span>
+    </div>
+    <p class="ma-lead">{{ myAdvice.lead }}</p>
+    <p class="ma-portfolio">{{ myAdvice.portfolio }}</p>
+    <div class="ma-items">
+      <div v-for="it in myAdvice.items" :key="it.code || it.name" class="ma-item">
+        <span class="adv-tag" :class="{ cut: /减仓|暂停|核对/.test(it.action) }">{{ it.action }}</span>
+        <div class="ma-main">
+          <div class="ma-name">{{ it.name }}<small>{{ it.code }} · {{ it.holdingReturnPct }}%</small></div>
+          <div class="ma-why">{{ it.reason }}</div>
+        </div>
+      </div>
+    </div>
+    <p class="adv-caveat">以上为基于持仓与当期行情的规则化推演，不构成投资建议；分批执行、留足现金，并结合自身仓位与风险承受能力复核。</p>
+  </div>
+
   <div class="page-head">
     <div class="kicker">DAILY · 决策日报</div>
     <h2>AI 决策日报</h2>
@@ -471,6 +497,19 @@ const advice = computed(() => {
 </template>
 
 <style scoped>
+.my-advice{background:linear-gradient(180deg,var(--accent-soft),var(--card));border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:var(--radius-card);padding:18px 20px;margin-bottom:18px}
+.ma-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ma-tag{font-size:15px;font-weight:700;color:var(--accent)}
+.ma-date{font-size:11px;color:var(--muted);font-weight:600}
+.ma-lead{font-size:13.5px;line-height:1.9;color:var(--ink-2);margin:10px 0 6px;font-weight:600}
+.ma-portfolio{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 12px}
+.ma-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ma-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius-control);min-width:0}
+.ma-main{min-width:0}
+.ma-name{font-size:12.5px;font-weight:700;color:var(--ink)}
+.ma-name small{font-size:10px;color:var(--muted);font-weight:400;margin-left:6px;font-variant-numeric:tabular-nums}
+.ma-why{font-size:11px;color:var(--ink-2);line-height:1.7;margin-top:3px}
+@media(max-width:820px){.ma-items{grid-template-columns:minmax(0,1fr)}}
 .issue-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--line-soft);border-radius:var(--radius-card);padding:12px 18px;margin-bottom:16px}
 .issue-id{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .issue-no{font-size:15px;font-weight:700;color:var(--accent)}
